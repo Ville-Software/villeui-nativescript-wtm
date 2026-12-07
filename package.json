@@ -1,0 +1,17 @@
+{
+  "name": "@villesoftware/villeui-nativescript-wtm",
+  "version": "1.0.0",
+  "description": "Ville UI v1.0.0 (Guadalupe — Iteration 1) NativeScript Mobile Companion for the West Texas Mountains (WTM Enthusiast persona) powered by @villeui/core/nativescript.",
+  "main": "app/app.js",
+  "license": "MIT",
+  "author": "Chris Eskew (sqville / Ville Software)",
+  "repository": {
+    "type": "git",
+    "url": "github:Ville-Software/villeui-nativescript-wtm"
+  },
+  "scripts": {
+    "build": "node tools/build-wtm-native.js",
+    "test": "node tools/test-wtm-native.js",
+    "test:ns": "node tools/build-wtm-native.js && node tools/test-wtm-native.js"
+  }
+}
