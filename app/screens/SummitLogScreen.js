@@ -4,7 +4,7 @@
  * Tracks the Enthusiast's summit completion across all 30 Trans-Pecos mountain ranges
  * (`ProgressBar`, `SimpleGrid` KPIs, `Switch` for Metric vs. Imperial units, and `SimpleList`).
  */
-function defineSummitLogScreen(core) {
+export function defineSummitLogScreen(core) {
   const { qx, ville } = core;
   if (qx.Class.isDefined("wtm.native.screens.SummitLogScreen")) {
     return qx.Class.getByName("wtm.native.screens.SummitLogScreen");
@@ -88,6 +88,7 @@ function defineSummitLogScreen(core) {
           this.__loggedList.setItems(
             summited.map((r) => ({
               id: r.id,
+              value: r.id,
               label: `✓ ${r.name} (${this.__store.formatElevation(r.highest_peak)})`,
               model: r.id
             }))
@@ -113,5 +114,3 @@ function defineSummitLogScreen(core) {
     }
   });
 }
-
-module.exports = { defineSummitLogScreen };

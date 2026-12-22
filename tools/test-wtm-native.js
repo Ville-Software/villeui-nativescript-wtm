@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 "use strict";
 /**
- * tools/test-wtm-native.js — Ville UI v1.0.0 (`Guadalupe` — Iteration 1) NativeScript WTM Enthusiast Verification Suite
+ * tools/test-wtm-native.js — Ville UI v1.0.0 (`Guadalupe`) NativeScript 9 + Vite 8 WTM Enthusiast Verification Suite
  * (`npm run test:ns`).
  *
- * Verifies all 6 Iteration 1 requirements in headless Node.js:
+ * Verifies all 6 requirements in headless Node.js against the published `@villeui/core/nativescript` ESM runtime:
  *   1. Canonical 30-range West Texas Mountains dataset loaded & strictly WTM Enthusiast persona (zero Admin screens).
  *   2. `@villeui/core/nativescript` (`enableNativeScriptMode`, `renderNativeTree`) materializes native
  *      NativeScript Views (`TabView`, `FlexboxLayout`, `GridLayout`, `TextField`, `TextView`, `Switch`,
@@ -20,19 +20,22 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
+const { pathToFileURL } = require("url");
 
 const ROOT = path.resolve(__dirname, "..");
 
-function runWtmNativeTestSuite() {
+async function runWtmNativeTestSuite() {
   console.log("======================================================================");
-  console.log("🧪 VILLE UI NATIVESCRIPT WTM ENTHUSIAST (ITERATION 1) TEST SUITE");
+  console.log("🧪 VILLE UI NATIVESCRIPT 9 + VITE 8 WTM ENTHUSIAST TEST SUITE");
   console.log("======================================================================");
 
   const { buildWtmNativeApp } = require(path.join(ROOT, "tools/build-wtm-native.js"));
   buildWtmNativeApp();
 
-  const nsCorePkg = require(path.resolve(ROOT, "../ville/dist/nativescript.cjs"));
-  const { bootWtmNativeScriptApp } = require(path.join(ROOT, "app/app.js"));
+  const nsCorePkg = await import("@villeui/core/nativescript");
+  const { bootWtmNativeScriptApp } = await import(
+    pathToFileURL(path.join(ROOT, "app/boot.js")).href
+  );
 
   const app = bootWtmNativeScriptApp();
   const { store, screens } = app;
@@ -51,7 +54,7 @@ function runWtmNativeTestSuite() {
   const appFiles = fs.readdirSync(path.join(ROOT, "app/screens"));
   assert.ok(
     !appFiles.some((f) => f.toLowerCase().includes("admin")),
-    "Zero Admin screens in WTM Enthusiast Iteration 1"
+    "Zero Admin screens in WTM Enthusiast companion"
   );
   console.log(
     "✅ [1/6] Canonical 30-range dataset loaded & WTM Enthusiast-only scope verified (0 Admin screens)."
@@ -79,7 +82,7 @@ function runWtmNativeTestSuite() {
   );
   assert.ok(
     exploreTree.children.some((c) => c.viewType === "ListView"),
-    "ExploreScreen renders NativeScript ListView"
+    "ExploreScreen renders NativeScript ListView view"
   );
 
   const detailTree = app.renderDetailTree();
@@ -207,12 +210,15 @@ function runWtmNativeTestSuite() {
   );
 
   console.log("======================================================================");
-  console.log("🎉 VILLE UI NATIVESCRIPT WTM ENTHUSIAST (ITERATION 1) 100% VERIFIED!");
+  console.log("🎉 VILLE UI NATIVESCRIPT 9 + VITE 8 WTM ENTHUSIAST 100% VERIFIED!");
   console.log("======================================================================");
 }
 
 if (require.main === module) {
-  runWtmNativeTestSuite();
+  runWtmNativeTestSuite().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
 }
 
 module.exports = { runWtmNativeTestSuite };

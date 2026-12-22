@@ -5,7 +5,7 @@
  * active Trans-Pecos mountain range, plus a reactive `Switch` to log a summit
  * and a `TextArea` (`TextView`) + `Button` to append personal Field Notes.
  */
-function defineRangeDetailScreen(core) {
+export function defineRangeDetailScreen(core) {
   const { qx, ville } = core;
   if (qx.Class.isDefined("wtm.native.screens.RangeDetailScreen")) {
     return qx.Class.getByName("wtm.native.screens.RangeDetailScreen");
@@ -149,5 +149,3 @@ function defineRangeDetailScreen(core) {
     }
   });
 }
-
-module.exports = { defineRangeDetailScreen };

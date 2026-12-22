@@ -5,12 +5,12 @@
  * to mount the 3 WTM Enthusiast screens (`Explore`, `Range Details`, `Summit Log`)
  * inside a `ville.ui.tabview.TabView` (`TabView` on iOS & Android).
  */
-const { defineWtmStore } = require("./data/WtmStore");
-const { defineExploreScreen } = require("./screens/ExploreScreen");
-const { defineRangeDetailScreen } = require("./screens/RangeDetailScreen");
-const { defineSummitLogScreen } = require("./screens/SummitLogScreen");
+import { defineWtmStore } from "./data/WtmStore.js";
+import { defineExploreScreen } from "./screens/ExploreScreen.js";
+import { defineRangeDetailScreen } from "./screens/RangeDetailScreen.js";
+import { defineSummitLogScreen } from "./screens/SummitLogScreen.js";
 
-function createWtmNativeApp(nsCorePkg, datasetJson, nativeScriptRuntime) {
+export function createWtmNativeApp(nsCorePkg, datasetJson, nativeScriptRuntime) {
   nsCorePkg.enableNativeScriptMode(nativeScriptRuntime || null);
 
   const WtmStore = defineWtmStore(nsCorePkg);
@@ -63,5 +63,3 @@ function createWtmNativeApp(nsCorePkg, datasetJson, nativeScriptRuntime) {
     }
   };
 }
-
-module.exports = { createWtmNativeApp };

@@ -1,7 +1,7 @@
 {
   "name": "@villesoftware/villeui-nativescript-wtm",
   "version": "1.0.0",
-  "description": "Ville UI v1.0.0 (Guadalupe — Iteration 1) NativeScript Mobile Companion for the West Texas Mountains (WTM Enthusiast persona) powered by @villeui/core/nativescript.",
+  "description": "Ville UI v1.0.0 (Guadalupe) NativeScript 9 + Vite 8 Mobile Companion for the West Texas Mountains (WTM Enthusiast persona) powered by @villeui/core/nativescript.",
   "main": "app/app.js",
   "license": "MIT",
   "author": "Chris Eskew (sqville / Ville Software)",
@@ -11,7 +11,20 @@
   },
   "scripts": {
     "build": "node tools/build-wtm-native.js",
+    "build:vite": "vite build -- --env.ios",
+    "build:ios": "ns build ios",
+    "dev:ios": "ns debug ios",
+    "dev:android": "ns debug android",
     "test": "node tools/test-wtm-native.js",
-    "test:ns": "node tools/build-wtm-native.js && node tools/test-wtm-native.js"
+    "test:ns": "node tools/build-wtm-native.js && node tools/test-wtm-native.js && vite build -- --env.ios"
+  },
+  "dependencies": {
+    "@nativescript/core": "^9.2.0",
+    "@valor/nativescript-websockets": "^2.0.4",
+    "@villeui/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "@nativescript/ios": "^9.2.0",
+    "@nativescript/vite": "^8.4.0"
   }
 }

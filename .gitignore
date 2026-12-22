@@ -1,7 +1,6 @@
 node_modules/
 platforms/
 hooks/
+.ns-vite-build/
 .DS_Store
 *.log
-.env
-.env.local

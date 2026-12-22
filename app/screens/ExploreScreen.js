@@ -5,7 +5,7 @@
  * `@villeui/core/nativescript` (`FlexboxLayout`, `Label`, `Progress`, `TextField`,
  * `Switch`, `Slider`, `ListView`).
  */
-function defineExploreScreen(core) {
+export function defineExploreScreen(core) {
   const { qx, ville } = core;
   if (qx.Class.isDefined("wtm.native.screens.ExploreScreen")) {
     return qx.Class.getByName("wtm.native.screens.ExploreScreen");
@@ -59,6 +59,13 @@ function defineExploreScreen(core) {
       // 3. Filtered Ranges Count + NativeScript `ListView` (`SimpleList`)
       this.__countLabel = new ville.ui.basic.Label("");
       this.__rangeList = new ville.ui.list.SimpleList();
+      this.__rangeList.addListener("itemClick", (e) => {
+        const data = e && typeof e.getData === "function" ? e.getData() : null;
+        const rangeId = (data && (data.value || (data.item && data.item.value))) || null;
+        if (rangeId) {
+          this.selectRangeById(rangeId);
+        }
+      });
 
       this.add(
         this.__headerTitle,
@@ -102,6 +109,7 @@ function defineExploreScreen(core) {
           const elev = this.__store.formatElevation(r.highest_peak);
           return {
             id: r.id,
+            value: r.id,
             label: `${check}${r.name} — ${r.highest_peak.name} (${elev})`,
             model: r.id
           };
@@ -139,5 +147,3 @@ function defineExploreScreen(core) {
     }
   });
 }
-
-module.exports = { defineExploreScreen };

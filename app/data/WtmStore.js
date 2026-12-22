@@ -11,7 +11,7 @@
  * Intentionally excludes all WTM Admin controls (no dataset importer, no admin
  * table editor, no role switcher) per Iteration 1 scope.
  */
-function defineWtmStore(core) {
+export function defineWtmStore(core) {
   const { qx, ville } = core;
   if (qx.Class.isDefined("wtm.native.data.WtmStore")) {
     return qx.Class.getByName("wtm.native.data.WtmStore");
@@ -219,5 +219,3 @@ function defineWtmStore(core) {
     }
   });
 }
-
-module.exports = { defineWtmStore };

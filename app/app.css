@@ -1,0 +1,141 @@
+/* West Texas Mountains (WTM Enthusiast) — NativeScript iOS & Android Stylesheet */
+
+Page {
+  background-color: #f7f8f6;
+  color: #1c2420;
+}
+
+.wtm-action-bar {
+  background-color: #2f5d46;
+  color: #ffffff;
+}
+
+.wtm-tabview {
+  tab-text-color: #5c6b63;
+  selected-tab-text-color: #2f5d46;
+  android-selected-tab-highlight-color: #2f5d46;
+}
+
+.wtm-screen {
+  padding: 16;
+}
+
+.wtm-title {
+  font-weight: 700;
+  color: #16241d;
+  margin-bottom: 6;
+}
+
+.wtm-title-2 {
+  font-size: 22;
+}
+
+.wtm-title-3 {
+  font-size: 17;
+  margin-top: 14;
+}
+
+.wtm-text {
+  font-size: 14;
+  color: #3d4b44;
+  margin-bottom: 8;
+}
+
+.wtm-label {
+  font-size: 13;
+  font-weight: 600;
+  color: #2b3a33;
+  margin-top: 6;
+  margin-bottom: 4;
+}
+
+.wtm-progress {
+  color: #2f5d46;
+  background-color: #dce4df;
+  margin-top: 4;
+  margin-bottom: 12;
+}
+
+.wtm-input {
+  background-color: #ffffff;
+  border-width: 1;
+  border-color: #ccd6d0;
+  border-radius: 8;
+  padding: 10 12;
+  font-size: 14;
+  margin-bottom: 10;
+}
+
+.wtm-textarea {
+  background-color: #ffffff;
+  border-width: 1;
+  border-color: #ccd6d0;
+  border-radius: 8;
+  padding: 10 12;
+  font-size: 14;
+  height: 96;
+  margin-top: 4;
+  margin-bottom: 10;
+}
+
+.wtm-switch-row {
+  background-color: #ffffff;
+  border-width: 1;
+  border-color: #e0e7e2;
+  border-radius: 8;
+  padding: 8 12;
+  margin-top: 4;
+  margin-bottom: 8;
+}
+
+.wtm-switch-label {
+  font-size: 14;
+  color: #1c2420;
+}
+
+.wtm-slider {
+  color: #2f5d46;
+  background-color: #dce4df;
+  margin-bottom: 10;
+}
+
+.wtm-button {
+  background-color: #2f5d46;
+  color: #ffffff;
+  font-size: 15;
+  font-weight: 600;
+  border-radius: 8;
+  padding: 12 16;
+  margin-top: 4;
+  margin-bottom: 16;
+}
+
+.wtm-grid {
+  margin-top: 6;
+  margin-bottom: 10;
+}
+
+.wtm-kpi-card {
+  background-color: #ffffff;
+  border-width: 1;
+  border-color: #e0e7e2;
+  border-radius: 8;
+  padding: 10;
+  margin-right: 6;
+  font-size: 13;
+  color: #1c2420;
+}
+
+.wtm-list {
+  background-color: #ffffff;
+  border-width: 1;
+  border-color: #e0e7e2;
+  border-radius: 8;
+  margin-top: 6;
+}
+
+.wtm-list-item {
+  font-size: 14;
+  color: #1c2420;
+  padding: 12 14;
+}
