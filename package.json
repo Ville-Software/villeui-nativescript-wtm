@@ -19,7 +19,7 @@
     "test:ns": "node tools/build-wtm-native.js && node tools/test-wtm-native.js && vite build -- --env.ios"
   },
   "dependencies": {
-    "@nativescript/core": "^9.2.0",
+    "@nativescript/core": "^9.2.1",
     "@valor/nativescript-websockets": "^2.0.4",
     "@villeui/core": "^1.0.0"
   },
